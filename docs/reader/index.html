@@ -152,11 +152,12 @@ viewer.innerHTML = await pageToHtml(page, &#123; profile: "visual" &#125;);</cod
       <article class="showcase-card"><h3>Open PDFs from several sources</h3><pre><code>openPdf(httpSource(url))
 openPdf(blobSource(file))
 openPdf(memorySource(bytes))</code></pre><p>HTTP range requests, browser files, in-memory bytes, or your own <code>size + read(offset, length)</code> source.</p></article>
-      <article class="showcase-card"><h3>Stream HTML pages</h3><pre><code>for (let i = 0; i &lt; await pdf.getPageCount(); i++) &#123;
-  await write(pageToHtml(await pdf.getPage(i), &#123;
-    profile: "visual"
-  &#125;));
-&#125;</code></pre><p>Read, convert, and write one page at a time.</p></article>
+      <article class="showcase-card"><h3>Stream HTML pages</h3><pre><code>const pageCount = await pdf.getPageCount();
+for (let i = 0; i &lt; pageCount; i++) &#123;
+  const page = await pdf.getPage(i);
+  const html = await pageToHtml(page, &#123; profile: "visual" &#125;);
+  await write(html);
+&#125;</code></pre><p>Pass each page’s HTML string to your output function before reading the next page.</p></article>
     </div>
   </section>
 
