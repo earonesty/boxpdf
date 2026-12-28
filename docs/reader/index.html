@@ -50,7 +50,8 @@
     <pre class="hero-code"><code>import &#123; httpSource, openPdf &#125; from "@boxpdf/reader";
 import &#123; pageToHtml &#125; from "@boxpdf/html-writer";
 
-const pdf = await openPdf(httpSource(url), &#123;
+const source = await httpSource(url);
+const pdf = await openPdf(source, &#123;
   maxBytes: 2 * 1024 * 1024,
   maxObjectCacheBytes: 2 * 1024 * 1024
 &#125;);
@@ -149,9 +150,9 @@ viewer.innerHTML = await pageToHtml(page, &#123; profile: "visual" &#125;);</cod
     <h2>Install the reader and HTML writer</h2>
     <pre><code>npm install @boxpdf/reader @boxpdf/html-writer</code></pre>
     <div class="showcase-grid">
-      <article class="showcase-card"><h3>Open PDFs from several sources</h3><pre><code>openPdf(httpSource(url))
-openPdf(blobSource(file))
-openPdf(memorySource(bytes))</code></pre><p>HTTP range requests, browser files, in-memory bytes, or your own <code>size + read(offset, length)</code> source.</p></article>
+      <article class="showcase-card"><h3>Open PDFs from several sources</h3><pre><code>await openPdf(await httpSource(url))
+await openPdf(blobSource(file))
+await openPdf(memorySource(bytes))</code></pre><p>HTTP range requests, browser files, in-memory bytes, or your own <code>size + read(offset, length)</code> source.</p><p>For browser requests to another origin, the PDF host must allow your app’s origin. For ranged reads, it must return <code>206 Partial Content</code> and expose <code>Content-Range</code> through <code>Access-Control-Expose-Headers</code>.</p></article>
       <article class="showcase-card"><h3>Stream HTML pages</h3><pre><code>const pageCount = await pdf.getPageCount();
 for (let i = 0; i &lt; pageCount; i++) &#123;
   const page = await pdf.getPage(i);
