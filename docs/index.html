@@ -367,6 +367,17 @@ cat archive.html | npx @boxpdf/html-reader - archive.pdf --stream</code></pre>
     <p class="block-lede">
       <code>pdf-lib</code> is a peer dependency. The original <code>boxpdf</code> package remains fully supported and publishes the same API and CLI at the same version. If you want custom-font embedding (incl. <code>@boxpdf/writer/inter</code>), <code>@pdf-lib/fontkit</code> comes along for the ride and is lazy-loaded only when you embed a non-standard font.
     </p>
+    <h3>Write a PDF in Node.js</h3>
+    <p>Save this as <code>hello.mjs</code> and run <code>node hello.mjs</code> to create <code>hello.pdf</code> in the current directory.</p>
+    <pre><code>import &#123; writeFile &#125; from "node:fs/promises";
+import &#123; PDFDocument, StandardFonts &#125; from "pdf-lib";
+import &#123; renderFlow, text &#125; from "@boxpdf/writer";
+
+const pdf = await PDFDocument.create();
+const font = await pdf.embedFont(StandardFonts.Helvetica);
+
+await renderFlow(pdf, [text("Hello from BoxPDF", &#123; font, size: 18 &#125;)]);
+await writeFile("hello.pdf", await pdf.save());</code></pre>
     <h3>Cloudflare Workers</h3>
     <p>Both the core and the <code>@boxpdf/writer/inter</code> subpath are verified to run on Cloudflare Workers without <code>nodejs_compat</code> or any WASM flag. Drop it into a worker handler:</p>
     <pre><code>import &#123; Hono &#125; from "hono";
